@@ -1,0 +1,36 @@
+<!-- start Simple Custom CSS and JS -->
+<style type="text/css">
+/* ═══════════════════════════════════════
+   KERSHA CINEMATIC SCROLL v20 - SAFE
+   فقط افکت محو اسلایدر + ظاهر شدن سکشن دوم
+   ═══════════════════════════════════════ */
+
+/* --- سکشن اول: اسلایدر تمام صفحه --- */
+.cine-hero {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+}
+
+/* --- سکشن دوم: شروع مخفی، با اسکرول ظاهر میشه --- */
+.cine-ai {
+    opacity: 0;
+    transform: translateY(80px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.cine-ai.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- افکت محو شدن اسلایدر هنگام اسکرول --- */
+.cine-hero.is-fading .rs-fullwidth-wrap,
+.cine-hero.is-fading .rev_slider_wrapper,
+.cine-hero.is-fading .rev_slider {
+    opacity: var(--hero-opacity, 1);
+    transform: scale(var(--hero-scale, 1));
+    transition: opacity 0.1s linear, transform 0.1s linear;
+}
+</style>
+<!-- end Simple Custom CSS and JS -->

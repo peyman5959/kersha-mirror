@@ -1,0 +1,70 @@
+/* FIX FOR WORDPRESS's CRAZY <p> TAG ANOMALY */
+.rs-p-wp-fix { display: none !important; margin: 0 !important; height: 0px !important; }
+
+/* NEW Z-INDEX FIX*/
+.wp-block-themepunch-revslider { position: relative }
+
+/* --- تعریف فونت‌های بهینه شده برای کرشا --- */
+
+/* 1. فونت ایران‌یکان (نسخه Black برای تیترها) */
+@font-face {
+	font-family: reviranyekan;
+	font-style: normal;
+	font-weight: 900;
+	src: url('https://peyman5959.github.io/kersha-mirror/wp-content/plugins/revslider/sr6/assets/fonts/eot/iranyekanwebblackfanum.eot');
+	src: url('https://peyman5959.github.io/kersha-mirror/wp-content/plugins/revslider/sr6/assets/fonts/eot/iranyekanwebblackfanum.eot#iefix') format('embedded-opentype'),
+		 url('https://peyman5959.github.io/kersha-mirror/wp-content/plugins/revslider/sr6/assets/fonts/woff/iranyekanwebblackfanum.woff') format('woff'),
+		 url('https://peyman5959.github.io/kersha-mirror/wp-content/plugins/revslider/sr6/assets/fonts/ttf/iranyekanwebblackfanum.ttf') format('truetype');
+	font-display: swap;
+}
+
+/* 2. فونت کلمه (برای المان‌های گرافیکی) */
+@font-face {
+	font-family: revkalameh;
+	font-style: normal;
+	font-weight: normal;
+	src: url('https://peyman5959.github.io/kersha-mirror/wp-content/plugins/revslider/sr6/assets/fonts/kalameh/Kalameh-Regular.ttf') format('truetype');
+	font-display: swap;
+}
+
+/* 3. فونت آوینی (فونت مورد نظر شما) */
+@font-face {
+	font-family: revaviny;
+	font-style: normal;
+	font-weight: normal;
+	src: url('https://peyman5959.github.io/kersha-mirror/wp-content/plugins/revslider/sr6/assets/fonts/aviny.ttf') format('truetype');
+	font-display: swap;
+}
+/* متصل کردن نام درخواستی اسلایدر به فایل موجود در هاست */
+@font-face {
+	font-family: reviransans;
+	font-style: normal;
+	font-weight: 900;
+	src: url('https://peyman5959.github.io/kersha-mirror/wp-content/plugins/revslider/sr6/assets/fonts/eot/iranyekanwebblackfanum.eot');
+	src: url('https://peyman5959.github.io/kersha-mirror/wp-content/plugins/revslider/sr6/assets/fonts/eot/iranyekanwebblackfanum.eot#iefix') format('embedded-opentype'),
+		 url('https://peyman5959.github.io/kersha-mirror/wp-content/plugins/revslider/sr6/assets/fonts/woff/iranyekanwebblackfanum.woff') format('woff'),
+		 url('https://peyman5959.github.io/kersha-mirror/wp-content/plugins/revslider/sr6/assets/fonts/ttf/iranyekanwebblackfanum.ttf') format('truetype');
+	font-display: swap;
+}
+
+/* اجبار لایه با آیدی خاص به استفاده از این فونت */
+#SR7_2_1-3-2 {
+    font-family: 'reviransans', 'reviranyekan', sans-serif !important;
+}
+/* --- استایل‌های پایه اسلایدر (بدون تغییر برای عملکرد صحیح) --- */
+
+rs-module-wrap { visibility: hidden; position:relative; z-index: 1; width:100%; display: block;}
+rs-module { position:relative; overflow:hidden; display: block; }
+rs-sbg-px, rs-sbg-wrap { position:absolute; top:0px; left:0px; z-index:0; width:100%; height:100%; display: block; }
+.rs-layer { opacity: 0; position:relative; visibility: hidden; display: block; -webkit-font-smoothing: antialiased !important; z-index:1; font-display: swap; }
+
+/* اجبار فونت آوینی به لایه‌های متنی خاص */
+.rev_slider .sr7-layer[style*="revaviny"] {
+    font-family: 'revaviny', sans-serif !important;
+}
+
+/* سایر استایل‌های ضروری رولوشن اسلایدر */
+.rtl { direction: rtl; }
+rs-slides, rs-slide { position:absolute; top:0px; left:0px; display:block; visibility:hidden; }
+.tp-bullet { width:15px; height:15px; position:absolute; background:rgba(255,255,255,0.3); cursor: pointer; }
+.tp-bullet.selected { background:#fff; }
